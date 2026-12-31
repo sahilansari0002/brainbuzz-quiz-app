@@ -1,52 +1,27 @@
-<a href="https://github.com/sahilansari0002/BrainBuzz"><img src="docs/readme-hero.svg" width="100%" alt="BrainBuzz — A quiz and learning app — choose an age group and take a quiz."></a>
+<a name="overview"></a>
+<img src="docs/readme-hero.svg" width="100%" alt="BrainBuzz · Quiz experience · React · TypeScript · Supabase">
 
-<p align="center">
-  <a href="https://brain-buzzz.netlify.app"><strong>Open live site ↗</strong></a>
-</p>
+<p align="center"><a href="https://brain-buzzz.netlify.app"><strong>Live demo ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://sahil-ali-java-portfolio.compassionatehorn32.chatgpt.site"><strong>Portfolio ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://www.linkedin.com/in/sahilansari0002/"><strong>LinkedIn ↗</strong></a></p>
 
-<p align="center">
-  <a href="#about">About</a> &nbsp; ✦ &nbsp;
-  <a href="#inside">Inside the project</a> &nbsp; ✦ &nbsp;
-  <a href="#setup">Local setup</a> &nbsp; ✦ &nbsp;
-  <a href="https://www.linkedin.com/in/sahilansari0002/">LinkedIn ↗</a>
-</p>
+**BrainBuzz** · BrainBuzz groups quizzes by age and difficulty. Follow one round from player sign-in through level selection to the result screen.
 
-<a name="about"></a>
+| Explore | What to look for |
+| :--- | :--- |
+| [`App.tsx`](src/App.tsx) | Inspect the screen transitions. |
+| [`mediumQuestions.ts`](src/data/questions/mediumQuestions.ts) | Read a sample question set. |
+| [`quotes.ts`](src/data/quotes.ts) | Find the messages used in the game. |
 
-## 01. About
+## Run locally
 
-**BrainBuzz** — A quiz and learning app — choose an age group and take a quiz.
-
-Built and maintained by [Sahil Ali](https://github.com/sahilansari0002), Full Stack Java Developer (Java · Spring Boot · React.js · PostgreSQL), open to work in India, the UAE and remote.
-
-<a name="inside"></a>
-
-## 02. Inside the project
-
-<p align="center">
-  <img src="https://img.shields.io/badge/Vite-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Vite"> <img src="https://img.shields.io/badge/React-0b100e?style=for-the-badge&logoColor=c6f24e" alt="React"> <img src="https://img.shields.io/badge/TypeScript-0b100e?style=for-the-badge&logoColor=c6f24e" alt="TypeScript"> <img src="https://img.shields.io/badge/Tailwind_CSS-0b100e?style=for-the-badge&logoColor=c6f24e" alt="Tailwind CSS">
-</p>
-
-- **Repository:** [BrainBuzz](https://github.com/sahilansari0002/BrainBuzz)
-- **Tech stack:** Vite, React, TypeScript, Tailwind CSS
-- **Live site:** [https://brain-buzzz.netlify.app](https://brain-buzzz.netlify.app)
-
-<a name="setup"></a>
-
-## 03. Run locally
+Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for your own Supabase project in a local environment file. Use a browser-safe key. The tables and access policies must also exist in that project.
 
 ```sh
 git clone https://github.com/sahilansari0002/BrainBuzz.git
 cd BrainBuzz
-npm install
+npm ci
 npm run dev
 ```
 
+Open the local URL printed by the development server. Use `npm run build` for a production build.
 
-<a href="https://www.linkedin.com/in/sahilansari0002/"><img src="docs/readme-connect.svg" width="100%" alt="Let's connect on LinkedIn"></a>
-
-<p align="center">
-  <a href="https://github.com/sahilansari0002">Sahil Ali on GitHub</a> &nbsp; ✦ &nbsp;
-  <a href="https://sahilportfolios.netlify.app/">Portfolio</a> &nbsp; ✦ &nbsp;
-  <a href="#about">Back to top ↑</a>
-</p>
+<a href="https://www.linkedin.com/in/sahilansari0002/"><img src="docs/readme-connect.svg" width="100%" alt="Connect with Sahil Ali on LinkedIn"></a>
