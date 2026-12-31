@@ -345,3 +345,112 @@
     scroll-behavior: auto !important;
   }
 }
+.buzz {
+  background:
+    radial-gradient(ellipse at 15% 25%, #c5cafe, transparent 45%),
+    radial-gradient(ellipse at 85% 80%, #b1f2e9, transparent 48%),
+    linear-gradient(115deg, #f4edff, #d9e8ff);
+  background-attachment: fixed;
+}
+.buzz header {
+  background: #161744df;
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid #ffffff63;
+}
+.buzz .quizbox,
+.buzz main .backdrop-blur-sm,
+.console nav {
+  background: linear-gradient(135deg, #ffffffd9, #ffffff82);
+  backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid #fffffff0;
+  box-shadow:
+    0 18px 55px #384b9a1c,
+    inset 0 1px 0 white;
+}
+.console nav button {
+  transition:
+    background 0.24s,
+    color 0.2s;
+}
+.console nav button[aria-pressed='false']:hover,
+.console .pick:enabled:hover {
+  background: #fff;
+}
+.console .pick[data-result=''] {
+  background: #ffffff94;
+  border-color: #d2daf5;
+}
+.console button[type='button'].border-2 {
+  color: #292b68;
+  background: #eef0ff;
+}
+.buzz input:not([type='checkbox']) {
+  min-width: 0;
+  background: #ffffffbb;
+}
+.buzz .pitch {
+  position: relative;
+}
+.buzz .pitch:before {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  top: -30px;
+  left: 45px;
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #fff,
+    #dbe2ff55 32%,
+    #787aff4a 74%,
+    #ffffffa1
+  );
+  box-shadow: inset -4px 4px 14px white;
+  animation: drift 7s ease-in-out infinite alternate;
+}
+@keyframes drift {
+  to {
+    transform: translate(24px, -12px);
+  }
+}
+@media (max-width: 760px) {
+  .buzz .pitch:before {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buzz .pitch:before {
+    animation: none;
+  }
+}
+.buzz header .text-right {
+  max-width: 220px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .buzz header .gap-4 > .text-center {
+    display: none;
+  }
+  .buzz header .gap-4 {
+    font-size: 13px;
+  }
+  .buzz header button {
+    white-space: nowrap;
+    padding: 7px;
+  }
+  .buzz header .gap-4 > .rounded-full {
+    white-space: nowrap;
+    padding: 6px;
+  }
+  .buzz header h1 {
+    white-space: nowrap;
+    font-size: 17px;
+  }
+}
+@media (max-width: 360px) {
+  .buzz header .gap-4 > .rounded-full {
+    display: none;
+  }
+}

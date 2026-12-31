@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { supabase } from '../lib/supabase';
+import { supabase, authErrorMessage } from '../lib/supabase';
 import Button from './ui/Button';
 import Card from './ui/Card';
 import { Brain, Mail, Lock, ArrowLeft, CheckCircle } from 'lucide-react';
@@ -12,7 +12,7 @@ interface SignInProps {
 const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
   const [formData, setFormData] = useState({
     email: '',
-    password: ''
+    password: '',
   });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
@@ -28,7 +28,7 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
 
     try {
       const { error: authError } = await supabase.auth.signInWithPassword({
-        email: formData.email,
+        email: formData.email.trim(),
         password: formData.password,
       });
 
@@ -36,7 +36,7 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
 
       onSuccess();
     } catch (err: any) {
-      setError(err.message || 'An error occurred during sign in');
+      setError(authErrorMessage(err));
     } finally {
       setLoading(false);
     }
@@ -49,7 +49,7 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
 
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: `${window.location.origin}/`,
       });
 
       if (error) throw error;
@@ -74,10 +74,14 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
               </div>
             </div>
           </div>
-          <h1 className="text-4xl font-bold text-purple-700 mb-2">Reset Password</h1>
-          <p className="text-lg text-gray-600">Enter your email to receive reset instructions</p>
+          <h1 className="text-4xl font-bold text-purple-700 mb-2">
+            Reset Password
+          </h1>
+          <p className="text-lg text-gray-600">
+            Enter your email to receive reset instructions
+          </p>
         </div>
-        
+
         <Card variant="elevated" className="w-full max-w-md">
           {resetSent ? (
             <div className="text-center space-y-6">
@@ -87,9 +91,12 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
                 </div>
               </div>
               <div>
-                <h3 className="text-xl font-bold text-gray-800 mb-2">Check Your Email</h3>
+                <h3 className="text-xl font-bold text-gray-800 mb-2">
+                  Check Your Email
+                </h3>
                 <p className="text-gray-600 mb-4">
-                  We've sent password reset instructions to <strong>{resetEmail}</strong>
+                  We've sent password reset instructions to{' '}
+                  <strong>{resetEmail}</strong>
                 </p>
                 <p className="text-sm text-gray-500">
                   Didn't receive the email? Check your spam folder or try again.
@@ -106,7 +113,10 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
           ) : (
             <form onSubmit={handleForgotPassword} className="space-y-6">
               <div>
-                <label htmlFor="resetEmail" className="block text-sm font-medium text-gray-700 mb-1">
+                <label
+                  htmlFor="resetEmail"
+                  className="block text-sm font-medium text-gray-700 mb-1"
+                >
                   <Mail className="w-4 h-4 inline mr-2" />
                   Email Address
                 </label>
@@ -120,13 +130,13 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
                   required
                 />
               </div>
-              
+
               {error && (
                 <div className="p-3 bg-red-50 border border-red-200 rounded-lg">
                   <p className="text-red-600 text-sm">{error}</p>
                 </div>
               )}
-              
+
               <div className="space-y-3">
                 <Button
                   type="submit"
@@ -137,7 +147,7 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
                 >
                   {resetLoading ? 'Sending...' : 'Send Reset Instructions'}
                 </Button>
-                
+
                 <Button
                   type="button"
                   onClick={() => setShowForgotPassword(false)}
@@ -157,43 +167,59 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
   }
 
   return (
-    <div><div>
- <Card variant="elevated" className="backdrop-blur-lg bg-white/80 border border-white/20 shadow-2xl">
+    <div>
+      <div>
+        <Card
+          variant="elevated"
+          className="backdrop-blur-lg bg-white/80 border border-white/20 shadow-2xl"
+        >
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-4">
               <div>
-                <label htmlFor="email" className="block text-sm font-semibold text-gray-700 mb-2">
+                <label
+                  htmlFor="email"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                >
                   <Mail className="w-4 h-4 inline mr-2 text-purple-600" />
                   Email Address
                 </label>
                 <input
                   type="email"
                   id="email"
+                  autoComplete="email"
                   value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, email: e.target.value })
+                  }
                   className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all bg-white/50 backdrop-blur-sm"
                   placeholder="Enter your email"
                   required
                 />
               </div>
-              
+
               <div>
-                <label htmlFor="password" className="block text-sm font-semibold text-gray-700 mb-2">
+                <label
+                  htmlFor="password"
+                  className="block text-sm font-semibold text-gray-700 mb-2"
+                >
                   <Lock className="w-4 h-4 inline mr-2 text-purple-600" />
                   Password
                 </label>
                 <input
                   type="password"
                   id="password"
+                  autoComplete="current-password"
                   value={formData.password}
-                  onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+                  onChange={(e) =>
+                    setFormData({ ...formData, password: e.target.value })
+                  }
                   className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-purple-500 focus:border-purple-500 transition-all bg-white/50 backdrop-blur-sm"
                   placeholder="Enter your password"
                   required
                 />
               </div>
             </div>
-            
+
             <div className="flex justify-end">
               <button
                 type="button"
@@ -203,13 +229,13 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
                 Forgot your password?
               </button>
             </div>
-            
+
             {error && (
               <div className="p-4 bg-red-50 border border-red-200 rounded-xl">
                 <p className="text-red-600 text-sm font-medium">{error}</p>
               </div>
             )}
-            
+
             <div className="space-y-4">
               <Button
                 type="submit"
@@ -234,7 +260,9 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
                   <div className="w-full border-t border-gray-300"></div>
                 </div>
                 <div className="relative flex justify-center text-sm">
-                  <span className="px-2 bg-white text-gray-500">New to Brain Buzz?</span>
+                  <span className="px-2 bg-white text-gray-500">
+                    New to Brain Buzz?
+                  </span>
                 </div>
               </div>
 

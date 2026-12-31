@@ -1,7 +1,7 @@
 <a name="overview"></a>
 <img src="docs/readme-hero.svg" width="100%" alt="BrainBuzz · Quiz experience · React · TypeScript · Supabase">
 
-<p align="center"><a href="https://brain-buzzz.netlify.app"><strong>Live demo ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://sahil-ali-java-portfolio.compassionatehorn32.chatgpt.site"><strong>Portfolio ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://www.linkedin.com/in/sahilansari0002/"><strong>LinkedIn ↗</strong></a></p>
+<p align="center"><a href="https://brainbuzzzz.netlify.app"><strong>Live demo ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://sahil-ali-java-portfolio.compassionatehorn32.chatgpt.site"><strong>Portfolio ↗</strong></a> &nbsp; ✦ &nbsp; <a href="https://www.linkedin.com/in/sahilansari0002/"><strong>LinkedIn ↗</strong></a></p>
 
 **BrainBuzz** · BrainBuzz groups quizzes by age and difficulty. Follow one round from player sign-in through level selection to the result screen.
 
@@ -13,7 +13,7 @@
 
 ## Run locally
 
-Set `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for your own Supabase project in a local environment file. Use a browser-safe key. The tables and access policies must also exist in that project.
+To use a separate development database, set `VITE_BRAINBUZZ_URL` and `VITE_BRAINBUZZ_PUBLISHABLE_KEY` together, apply the SQL migration in `supabase/migrations`, enable email sign-up and allow the application origin in Auth redirect settings. The deployed app uses the public browser configuration in `src/lib/supabase.ts`. Never put a service role key in the client.
 
 ```sh
 git clone https://github.com/sahilansari0002/BrainBuzz.git

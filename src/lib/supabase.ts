@@ -1,52 +1,21 @@
 import { createClient } from '@supabase/supabase-js';
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL;
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error('Missing Supabase environment variables');
+// The public browser key grants no access to progress without a signed-in user.
+// Set both overrides together when running against a separate development project.
+const url =
+  import.meta.env.VITE_BRAINBUZZ_URL ||
+  'https://zgqsuktsmlimtwntgrqz.supabase.co';
+const publishable =
+  import.meta.env.VITE_BRAINBUZZ_PUBLISHABLE_KEY ||
+  'sb_publishable_EFbJO58j45BTmobMescoBQ_kYIllBOG';
+export const supabase = createClient(url, publishable);
+export function authErrorMessage(e: unknown) {
+  const message = e instanceof Error ? e.message : 'Please try again.';
+  if (/fetch|network|timeout/i.test(message))
+    return 'Unable to reach Brain Buzz. Check your connection and try again.';
+  if (/invalid login/i.test(message))
+    return 'Check your email and password. Players from the old site need to join again.';
+  if (/not confirmed/i.test(message))
+    return 'Open your verification email first, then return here to sign in.';
+  return message;
 }
-
-export const supabase = createClient(supabaseUrl, supabaseAnonKey);
-
-export type Database = {
-  public: {
-    Tables: {
-      user_progress: {
-        Row: {
-          id: string;
-          user_id: string;
-          name: string;
-          age: number;
-          age_group: string;
-          highest_level: number;
-          total_score: number;
-          created_at: string;
-          updated_at: string;
-        };
-        Insert: {
-          id?: string;
-          user_id: string;
-          name: string;
-          age: number;
-          age_group: string;
-          highest_level?: number;
-          total_score?: number;
-          created_at?: string;
-          updated_at?: string;
-        };
-        Update: {
-          id?: string;
-          user_id?: string;
-          name?: string;
-          age?: number;
-          age_group?: string;
-          highest_level?: number;
-          total_score?: number;
-          created_at?: string;
-          updated_at?: string;
-        };
-      };
-    };
-  };
-};

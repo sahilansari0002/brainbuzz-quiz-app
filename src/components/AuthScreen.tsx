@@ -38,6 +38,12 @@ export default function AuthScreen({
             </button>
           ))}
         </nav>
+        {mode !== 'Quick play' && (
+          <p className="px-3 mb-4 text-sm">
+            New account system. If you played on the previous site, select Join
+            to register again.
+          </p>
+        )}
         <div hidden={mode !== 'Quick play'}>
           <QuickPlay />
         </div>
