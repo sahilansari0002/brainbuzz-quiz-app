@@ -13,19 +13,24 @@
   .animate-gradient {
     background-size: 200% 200%;
     animation: gradient 8s ease infinite;
-    background-image: linear-gradient(-45deg, var(--gradient-start), var(--gradient-end), var(--gradient-start));
+    background-image: linear-gradient(
+      -45deg,
+      var(--gradient-start),
+      var(--gradient-end),
+      var(--gradient-start)
+    );
   }
-  
+
   .hover-card {
     @apply transition-all duration-300 hover:shadow-xl hover:-translate-y-1;
   }
-  
+
   .input-field {
     @apply w-full px-4 py-2 border border-gray-300 rounded-lg 
            focus:ring-2 focus:ring-purple-500 focus:border-purple-500
            transition-all duration-200;
   }
-  
+
   .button-hover {
     @apply transform transition-all duration-200 
            hover:scale-105 active:scale-95;
@@ -80,12 +85,263 @@
 }
 
 @keyframes shake {
-  0%, 100% { transform: translateX(0); }
-  25% { transform: translateX(-5px); }
-  75% { transform: translateX(5px); }
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px);
+  }
+  75% {
+    transform: translateX(5px);
+  }
 }
 
 .loading-spinner {
   @apply animate-spin rounded-full border-4 border-purple-200;
   border-top-color: theme('colors.purple.600');
+}
+.buzz {
+  --ink: #171942;
+  --blue: #3744ce;
+  background: #f1f1ff radial-gradient(#4245981f 1px, transparent 1px) 0 0/20px
+    20px;
+  color: var(--ink);
+}
+.buzz header {
+  background: #191c50;
+}
+.buzz header svg {
+  color: #daff77;
+}
+.buzz button {
+  min-height: 44px;
+}
+.buzz main .backdrop-blur-sm,
+.quizbox {
+  background: white;
+  border: 2px solid var(--ink);
+  border-radius: 24px;
+  box-shadow: 4px 5px var(--ink);
+}
+.arcade {
+  max-width: 1080px;
+  margin: 36px auto;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 7%;
+  align-items: center;
+}
+.pitch h2 {
+  font-size: clamp(50px, 6.1vw, 84px);
+  letter-spacing: -0.071em;
+  line-height: 1;
+  font-weight: 900;
+  margin: 28px 0;
+}
+.pitch em {
+  color: var(--blue);
+}
+.pitch p {
+  font-size: 18px;
+  max-width: 390px;
+  line-height: 1.6;
+}
+.buddy {
+  width: 118px;
+  height: 90px;
+  border: 4px solid;
+  border-radius: 48% 48% 36% 36%;
+  background: #d4fb6c;
+  box-shadow: 4px 6px var(--ink);
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  padding-top: 20px;
+  position: relative;
+  animation: boing 0.75s ease-out both;
+}
+.buddy i {
+  background: var(--ink);
+  height: 24px;
+  width: 11px;
+  border-radius: 100%;
+  animation: blink 4s infinite;
+}
+.buddy span {
+  position: absolute;
+  bottom: 13px;
+  width: 30px;
+  height: 16px;
+  border: 4px solid;
+  border-top: none;
+  border-radius: 0 0 22px 22px;
+}
+.console {
+  min-width: 0;
+}
+.console nav {
+  display: flex;
+  background: #dee0fa;
+  border-radius: 18px;
+  padding: 5px;
+  margin-bottom: 16px;
+}
+.console nav button {
+  flex: 1;
+  font-weight: bold;
+  border-radius: 14px;
+}
+.console nav [aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.quizbox {
+  padding: clamp(18px, 3vw, 36px);
+}
+.quizbox article {
+  animation: roundIn 0.3s ease-out;
+}
+.quizbox h2 {
+  font-size: clamp(22px, 2vw, 30px);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  margin: 10px 0 22px;
+}
+.quizbox small {
+  letter-spacing: 0.12em;
+  font-weight: bold;
+  color: var(--blue);
+}
+.meter {
+  height: 8px;
+  border-radius: 8px;
+  background: #e7e9fc;
+  overflow: hidden;
+  margin: 14px 0 24px;
+}
+.meter div {
+  background: var(--blue);
+  height: 100%;
+  transform-origin: left;
+  transition: transform 0.35s;
+}
+.pick,
+.advance {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 2px solid #dedff3;
+  padding: 11px;
+  text-align: left;
+  border-radius: 14px;
+  margin-top: 10px;
+  font-weight: 600;
+  transition:
+    transform 0.2s,
+    background 0.2s;
+}
+.pick b {
+  background: #eceefe;
+  min-width: 32px;
+  text-align: center;
+  border-radius: 9px;
+  padding: 5px;
+}
+.pick:enabled:hover {
+  border-color: var(--blue);
+  transform: translateY(-2px);
+}
+.pick[data-result='yes'] {
+  background: #e3ffaf;
+  border-color: #327238;
+}
+.pick[data-result='no'] {
+  background: #ffe4df;
+  border-color: #b43635;
+}
+.advance,
+.console button[type='submit'] {
+  justify-content: center;
+  background: var(--blue);
+  color: white;
+  padding: 14px;
+}
+@keyframes blink {
+  48%,
+  52% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes boing {
+  0% {
+    transform: translateY(-24px);
+  }
+  55% {
+    transform: scale(1.1, 0.85);
+  }
+  100% {
+    transform: rotate(-10deg);
+  }
+}
+@keyframes roundIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+}
+@media (max-width: 760px) {
+  .arcade {
+    display: block;
+    margin: 10px auto;
+    max-width: 520px;
+  }
+  .pitch h2 {
+    font-size: 36px;
+    margin: 0 0 12px;
+  }
+  .pitch p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .buddy {
+    float: right;
+    scale: 0.68;
+    margin-right: -12px;
+  }
+  .console nav {
+    font-size: 14px;
+  }
+  .buzz header {
+    padding: 10px 16px;
+  }
+  .buzz header h1 {
+    font-size: 20px;
+  }
+  .buzz header .gap-4 {
+    gap: 4px;
+  }
+  .buzz header .text-right {
+    display: none;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid #1264c5 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px white;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::after,
+  *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
 }

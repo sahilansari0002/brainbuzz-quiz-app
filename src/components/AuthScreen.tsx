@@ -1,29 +1,59 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import SignUp from './SignUp';
 import SignIn from './SignIn';
-
-interface AuthScreenProps {
+import QuickPlay from './QuickPlay';
+export default function AuthScreen({
+  onAuthSuccess,
+}: {
   onAuthSuccess: () => void;
-}
-
-const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthSuccess }) => {
-  const [isSignUp, setIsSignUp] = useState(true);
-
+}) {
+  const [mode, setMode] = useState('Quick play');
   return (
-    <div>
-      {isSignUp ? (
-        <SignUp 
-          onSuccess={onAuthSuccess}
-          onSwitchToSignIn={() => setIsSignUp(false)}
-        />
-      ) : (
-        <SignIn 
-          onSuccess={onAuthSuccess}
-          onSwitchToSignUp={() => setIsSignUp(true)}
-        />
-      )}
+    <div className="arcade">
+      <section className="pitch">
+        <div className="buddy" aria-hidden="true">
+          <i />
+          <i />
+          <span />
+        </div>
+        <h2>
+          Think fast.
+          <br />
+          <em>Stay curious.</em>
+        </h2>
+        <p>
+          Try five questions without an account. Sign in to unlock levels and
+          track your progress.
+        </p>
+      </section>
+      <div className="console">
+        <nav aria-label="Play or access your account">
+          {['Quick play', 'Sign in', 'Join'].map((label) => (
+            <button
+              aria-pressed={mode === label}
+              key={label}
+              onClick={() => setMode(label)}
+            >
+              {label}
+            </button>
+          ))}
+        </nav>
+        <div hidden={mode !== 'Quick play'}>
+          <QuickPlay />
+        </div>
+        {mode === 'Join' && (
+          <SignUp
+            onSuccess={onAuthSuccess}
+            onSwitchToSignIn={() => setMode('Sign in')}
+          />
+        )}
+        {mode === 'Sign in' && (
+          <SignIn
+            onSuccess={onAuthSuccess}
+            onSwitchToSignUp={() => setMode('Join')}
+          />
+        )}
+      </div>
     </div>
   );
-};
-
-export default AuthScreen;
+}

@@ -43,7 +43,7 @@ const AppContent: React.FC = () => {
   };
   
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col">
+    <div className="buzz min-h-screen flex flex-col">
       <AppHeader />
       
       <main className="flex-grow flex items-center justify-center p-4">
@@ -55,7 +55,7 @@ const AppContent: React.FC = () => {
       {isAuthenticated && <About />}
       
       <footer className="py-4 text-center text-gray-500 text-sm">
-        Brain Buzz: Brain Voyage &copy; 2025
+        Brain Buzz &copy; {new Date().getFullYear()}
       </footer>
     </div>
   );

@@ -3,11 +3,12 @@ import { useGame } from '../context/GameContext';
 import { levels } from '../data/levels';
 import Card from './ui/Card';
 import Button from './ui/Button';
-import { ArrowLeft, Star, Clock, Award } from 'lucide-react';
+import { Star, Clock, Award } from 'lucide-react';
 
 const LevelSelection: React.FC = () => {
   const { userProgress, startGame } = useGame();
   
+  const [unlocked,setUnlocked]=React.useState(false)
   const getDifficultyColor = (difficulty: string) => {
     switch (difficulty) {
       case 'easy':
@@ -24,7 +25,7 @@ const LevelSelection: React.FC = () => {
   return (
     <div className="container mx-auto p-4">
       <div className="flex items-center mb-6">
-        <ArrowLeft className="w-6 h-6 mr-2" />
+        
         <h2 className="text-3xl font-bold">Select a Level</h2>
       </div>
       
@@ -37,8 +38,9 @@ const LevelSelection: React.FC = () => {
         </div>
       </div>
       
+      <label className="flex gap-3 items-center min-h-12 font-bold mb-3"><input type="checkbox" checked={unlocked} onChange={e=>setUnlocked(e.target.checked)}/> Show unlocked levels only</label>
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
-        {levels.map((level) => {
+        {levels.filter(l=>!unlocked||l.id<=userProgress.highestLevel).map((level) => {
           const isUnlocked = level.id <= userProgress.highestLevel;
           const difficultyColor = getDifficultyColor(level.difficulty);
           

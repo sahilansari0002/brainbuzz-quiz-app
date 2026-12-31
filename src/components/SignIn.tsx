@@ -157,39 +157,8 @@ const SignIn: React.FC<SignInProps> = ({ onSuccess, onSwitchToSignUp }) => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-indigo-50 to-teal-50 flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        {/* Floating elements for visual appeal */}
-        <div className="absolute top-20 left-10 w-20 h-20 bg-purple-200 rounded-full opacity-20 animate-bounce"></div>
-        <div className="absolute top-40 right-20 w-16 h-16 bg-indigo-200 rounded-full opacity-20 animate-bounce" style={{ animationDelay: '1s' }}></div>
-        <div className="absolute bottom-40 left-20 w-12 h-12 bg-teal-200 rounded-full opacity-20 animate-bounce" style={{ animationDelay: '2s' }}></div>
-        
-        <div className="text-center mb-8">
-          <div className="flex items-center justify-center mb-6">
-            <div className="relative">
-              <div className="w-20 h-20 bg-gradient-to-br from-purple-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-xl transform rotate-3">
-                <Brain className="w-10 h-10 text-white" />
-              </div>
-              <div className="absolute -top-2 -right-2 w-8 h-8 bg-gradient-to-br from-amber-400 to-orange-500 rounded-full flex items-center justify-center shadow-lg">
-                <span className="text-white text-xs font-bold">Q</span>
-              </div>
-            </div>
-          </div>
-          <h1 className="text-4xl font-bold bg-gradient-to-r from-purple-700 to-indigo-700 bg-clip-text text-transparent mb-3">
-            Welcome Back
-          </h1>
-          <p className="text-lg text-gray-600 mb-2">Continue your knowledge journey</p>
-          <div className="flex items-center justify-center space-x-1 text-sm text-gray-500">
-            <span>🧠</span>
-            <span>Challenge your mind</span>
-            <span>•</span>
-            <span>Unlock new levels</span>
-            <span>•</span>
-            <span>Track progress</span>
-          </div>
-        </div>
-        
-        <Card variant="elevated" className="backdrop-blur-lg bg-white/80 border border-white/20 shadow-2xl">
+    <div><div>
+ <Card variant="elevated" className="backdrop-blur-lg bg-white/80 border border-white/20 shadow-2xl">
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-4">
               <div>
