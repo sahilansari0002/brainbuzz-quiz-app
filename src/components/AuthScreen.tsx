@@ -7,7 +7,12 @@ export default function AuthScreen({
 }: {
   onAuthSuccess: () => void;
 }) {
-  const [mode, setMode] = useState('Quick play');
+  const [mode, setMode] = useState(() => {
+    const page = window.location.pathname.split('/')[1];
+    if (['login','sign-in','signin'].includes(page)) return 'Sign in';
+    if (['signup','join','register'].includes(page)) return 'Join';
+    return 'Quick play';
+  });
   return (
     <div className="arcade">
       <section className="pitch">
